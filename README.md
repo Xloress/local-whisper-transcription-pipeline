@@ -26,11 +26,11 @@ Berikut adalah data hasil pengujian nyata (*real-world benchmark*) pada workstat
 
 | Varian Model Whisper | Alokasi VRAM GPU | Waktu Eksekusi (RTX 3050 CUDA) | Faktor Kecepatan (*Speedup*) | Akurasi Bahasa Indonesia |
 |:---|:---:|:---:|:---:|:---|
-| **`tiny`** | $\approx 1,0\text{ GB}$ | **$\approx 6 - 8\text{ Menit}$** | $\approx 25\times\text{ Realtime}$ | Cukup untuk audio jernih (kurang peka istilah teknis) |
-| **`base`** *(Paling Direkomendasikan)* | **$\approx 1,2\text{ GB}$** | **$\approx 10 - 15\text{ Menit}$** | **$\approx 15\times\text{ Realtime}$** | **Sangat Baik, cepat, dan sangat ringan untuk RTX 3050** |
-| **`small`** | $\approx 2,0\text{ GB}$ | $\approx 25 - 35\text{ Menit}$ | $\approx 6\times\text{ Realtime}$ | Bagus untuk rekaman dengan noise latar sedang |
-| **`turbo`** *(Akurasi Tinggi)* | $\approx 3,2\text{ GB}$ | $\approx 20 - 30\text{ Menit}$ | $\approx 7\times\text{ Realtime}$ | **Akurasi tertinggi** untuk istilah teknis / campur bahasa |
-| *Mode CPU (Tanpa GPU)* | RAM Sistem | $\approx 180 - 240\text{ Menit}$ (3–4 Jam) | $< 1\times\text{ Realtime}$ | Sangat lambat dan membuat laptop panas |
+| **`tiny`** | ≈ 1,0 GB | **≈ 6 - 8 Menit** | ≈ 25× Realtime | Cukup untuk audio jernih (kurang peka istilah teknis) |
+| **`base`** *(Paling Direkomendasikan)* | **≈ 1,2 GB** | **≈ 10 - 15 Menit** | **≈ 15× Realtime** | **Sangat Baik, cepat, dan sangat ringan untuk RTX 3050** |
+| **`small`** | ≈ 2,0 GB | ≈ 25 - 35 Menit | ≈ 6× Realtime | Bagus untuk rekaman dengan noise latar sedang |
+| **`turbo`** *(Akurasi Tinggi)* | ≈ 3,2 GB | ≈ 20 - 30 Menit | ≈ 7× Realtime | **Akurasi tertinggi** untuk istilah teknis / campur bahasa |
+| *Mode CPU (Tanpa GPU)* | RAM Sistem | ≈ 180 - 240 Menit (3–4 Jam) | < 1× Realtime | Sangat lambat dan membuat laptop panas |
 
 > **Kesimpulan Pengujian:** Menggunakan akselerasi CUDA pada GPU RTX 3050 memangkas waktu kerja dari berjam-jam menjadi hanya **10–15 menit saja**, dengan konsumsi VRAM yang sangat aman di bawah batas 4 GB.
 
@@ -48,7 +48,7 @@ Whisper menyediakan beberapa ukuran model. Gunakan panduan berikut sesuai kebutu
    * Rekaman memuat banyak istilah asing/teknis (misal: istilah telekomunikasi, rumus, bahasa Inggris campur Indonesia).
    * Anda membutuhkan kapitalisasi huruf dan tanda baca (*punctuation*) yang sangat rapi untuk laporan formal.
 3. **Hindari Model `large` pada GPU 4 GB:**
-   * Varian `large-v3` membutuhkan VRAM $> 6\text{ GB}$ yang dapat memicu galat `CUDA Out of Memory (OOM)` pada RTX 3050.
+   * Varian `large-v3` membutuhkan VRAM > 6 GB yang dapat memicu galat `CUDA Out of Memory (OOM)` pada RTX 3050.
 
 ---
 
